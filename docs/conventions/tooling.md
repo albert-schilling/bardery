@@ -12,7 +12,7 @@ Node and pnpm versions are pinned in `.node-version` and `package.json`.
 
 ## The Factory
 
-The Factory is installed from [`albert-schilling/skills`](https://github.com/albert-schilling/skills) with `npx skills add` and `/factory-setup`, like in any project. Its skills (`factory`, `factory-result`, `factory-pull-request`, `factory-setup`) are in `.agents/skills/` and listed in `skills-lock.json`; the agents in `.claude/agents/factory-*.md` and the Stop hook in `.claude/settings.json` are what `/factory-setup` copies from the Claude Code adapter. Don't change them here: change them in the skills repository, then run `npx skills update` and `/factory-setup` again.
+The Factory is installed from [`albert-schilling/factory`](https://github.com/albert-schilling/factory) with `npx skills add` and `/factory-setup`, like in any project. Its skills (`factory`, `factory-result`, `factory-pull-request`, `factory-setup`) are in `.agents/skills/` and listed in `skills-lock.json`; the agents in `.claude/agents/factory-*.md` and the Stop hook in `.claude/settings.json` are what `/factory-setup` copies from the Claude Code adapter. Don't change them here: change them in the Factory repository, then run `npx skills update` and `/factory-setup` again.
 
 A person starts a run with `/factory <issue>`. What stays in Bardery is its own configuration, in `.agents/factory.json` (JSON has no comments, so the reasons live here):
 
