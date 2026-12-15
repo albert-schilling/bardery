@@ -15,7 +15,7 @@ import {
   projectOfFile,
   projectOfSpecifier,
   readJsonc,
-} from "./module-boundaries";
+} from "./module-boundaries.ts";
 
 const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const oxlint = join(repoRoot, "node_modules/.bin/oxlint");

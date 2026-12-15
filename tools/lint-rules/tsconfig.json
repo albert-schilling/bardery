@@ -4,10 +4,10 @@
   "compilerOptions": {
     "lib": ["ES2025"],
     "types": ["node"],
-    "target": "ESNext",
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    // Vitest runs the tests from source; nothing is built.
-    "noEmit": true
+    // oxlint loads the plugin through Node's type stripping, without a bundler, so imports resolve as
+    // Node resolves them and name their `.ts` file.
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "allowImportingTsExtensions": true
   }
 }
