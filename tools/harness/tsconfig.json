@@ -3,11 +3,6 @@
   "include": ["**/*"],
   "compilerOptions": {
     "lib": ["ES2025"],
-    "types": ["node"],
-    "target": "ESNext",
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    // Vitest runs the tests from source; nothing is built.
-    "noEmit": true
+    "types": ["node"]
   }
 }

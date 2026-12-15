@@ -36,6 +36,7 @@ Types sent between server and clients follow [`api.md`](api.md).
 
 ## Findings
 
+- With TypeScript 7, `nx sync` can't keep project references up to date: its TypeScript generator (`@nx/js:typescript-sync`) needs TypeScript's JS API, and TypeScript 7 has none.
 - A nested `.oxlintrc.json` replaces the root one instead of merging with it. Even with `extends` it loses the root's path-based `overrides`, so per-folder rules go in the root config with paths from the repo root.
 - In oxlint, a rule set in a later override replaces the same rule from an earlier one. Repeat the shared patterns in each override.
 - oxlint's regexes (for example `no-restricted-imports` `regex` patterns) have no lookahead: a pattern with `(?!…)` silently matches nothing. Use `group` patterns with `!` negation instead.

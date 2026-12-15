@@ -1,5 +1,6 @@
-// Shared compiler options for every project. Projects extend this and set their own
-// module, target, lib, jsx and types, because the web app, the server and the mobile app differ.
+// Shared compiler options for every project. Projects extend this and set their own lib, jsx and
+// types, because the web app, the server and the mobile app differ. TypeScript that Node runs without
+// bundling overrides the module settings with `nodenext` (tools/lint-rules).
 // Unused locals and parameters are left to oxlint, so they don't block compilation.
 {
   "compilerOptions": {
@@ -27,6 +28,14 @@
     "erasableSyntaxOnly": true,
     // Treat every file as a module, even one without imports or exports.
     "moduleDetection": "force",
+
+    // Bundlers (Vite, tsdown, Vitest, Metro) run app and lib code, so TypeScript resolves imports as
+    // they do.
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    // Type checks only; the bundlers transpile.
+    "noEmit": true,
 
     // Skip checking all declaration files (including project-owned `.d.ts`) to reduce compile time.
     "skipLibCheck": true
