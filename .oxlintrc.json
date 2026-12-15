@@ -8,6 +8,10 @@
     // A disable comment that no longer suppresses anything is an error.
     "reportUnusedDisableDirectives": "error"
   },
+  "rules": {
+    // A deprecated API fails lint, so it is replaced when the update lands, not when it is removed.
+    "typescript/no-deprecated": "error"
+  },
   "overrides": [
     {
       // Apps import across folders by the `~/` alias, so moving a file doesn't break its imports.

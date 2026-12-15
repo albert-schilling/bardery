@@ -1,6 +1,6 @@
 import { signInCodeLifetimeMinutes } from "@bardery/schemas";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { type FormEvent, useState } from "react";
+import { type SubmitEvent, useState } from "react";
 import { useNavigate } from "react-router";
 
 import { useAuth } from "~/lib/auth";
@@ -42,7 +42,7 @@ export function SignInForm() {
     },
   });
 
-  function submit(event: FormEvent) {
+  function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (codeSent) signIn.mutate();
     else sendCode.mutate();
