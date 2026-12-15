@@ -30,7 +30,7 @@ export default defineConfig([
     // The web app's only view of the server: the router's types in one file, with the server's `~/`
     // imports resolved, so the web app needs to know nothing of the server's source layout.
     entry: { router: "src/routers/index.ts" },
-    dts: { emitDtsOnly: true },
+    dts: { dtsOnly: true },
     clean: false,
   },
 ]);
