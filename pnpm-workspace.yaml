@@ -6,10 +6,10 @@ packages:
 
 # Versions that several projects share, referenced as "catalog:".
 catalog:
-  "@trpc/server": ^11.19.0
-  "@types/node": ^26.6.3
-  better-auth: ^1.7.11
-  vitest: ^5.0.3
+  "@trpc/server": ^11.36.8
+  "@types/node": ^26.6.11
+  better-auth: ^1.7.30
+  vitest: ^5.1.2
   zod: ^4.6.5
 
 # Seven days in minutes: hijacked releases are usually caught within days. For an urgent security
