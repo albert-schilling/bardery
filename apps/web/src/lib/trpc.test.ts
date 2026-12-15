@@ -22,7 +22,7 @@ describe("createApiClient", () => {
     const urls: string[] = [];
     vi.stubGlobal("fetch", async (input: RequestInfo | URL) => {
       urls.push(input instanceof Request ? input.url : input.toString());
-      return Response.json([{ result: { data: { status: "ok", version: "x" } } }]);
+      return Response.json([{ result: { data: { status: "OK", version: "x" } } }]);
     });
 
     vi.stubEnv("VITE_API_URL", "https://api.example/");

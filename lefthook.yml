@@ -6,7 +6,8 @@ pre-commit:
       run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
     - name: oxlint
-      run: pnpm exec oxlint --no-error-on-unmatched-pattern {staged_files}
+      run: pnpm exec oxlint --fix --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
     - name: stylelint
       glob: "*.{css,scss}"
       run: pnpm exec stylelint {staged_files}

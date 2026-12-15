@@ -7,7 +7,8 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "lint": "oxlint",
-    "validate": "pnpm format:check && pnpm lint && nx affected -t lint typecheck test build test-image check-migrations",
+    "validate:repo": "pnpm format:check && pnpm lint",
+    "validate": "pnpm validate:repo && nx affected -t lint typecheck test build test-image check-migrations",
     "admin": "nx run server:admin --",
     "prepare": "lefthook install"
   },
@@ -20,7 +21,7 @@
     "stylelint": "^17.15.0",
     "stylelint-config-standard-scss": "^17.0.0",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.2"
+    "vitest": "catalog:"
   },
   "engines": {
     "node": ">=26"

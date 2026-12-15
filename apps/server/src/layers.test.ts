@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,7 +14,9 @@ const oxlint = join(repoRoot, "node_modules/.bin/oxlint");
 let workspace: string;
 
 beforeAll(async () => {
-  workspace = await mkdtemp(join(tmpdir(), "layers-"));
+  // The real path: on macOS the temp folder sits behind the `/var` symlink, and oxlint then
+  // doesn't take the copied config as the root one.
+  workspace = await realpath(await mkdtemp(join(tmpdir(), "layers-")));
   const config = await readFile(join(repoRoot, ".oxlintrc.json"), "utf8");
   // Type-aware rules need oxlint-tsgolint next to the config; the layer rules don't.
   await writeFile(

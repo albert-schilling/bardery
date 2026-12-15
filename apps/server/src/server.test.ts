@@ -28,7 +28,7 @@ describe("the api server", () => {
     const response = await fetch(`http://localhost:${server.port}/health`);
 
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ status: "ok", version: "abc123" });
+    expect(await response.json()).toEqual({ status: "OK", version: "abc123" });
   });
 
   it("answers the health procedure over tRPC, with the database's state", async () => {
@@ -38,7 +38,7 @@ describe("the api server", () => {
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
-      result: { data: { status: "ok", version: "abc123", database: "down" } },
+      result: { data: { status: "OK", version: "abc123", database: "DOWN" } },
     });
   });
 

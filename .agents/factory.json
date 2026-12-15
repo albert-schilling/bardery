@@ -31,6 +31,7 @@
       "paths": [
         "infra/**",
         ".github/workflows/**",
+        ".github/actions/**",
         "apps/server/src/db/**",
         "apps/server/src/prompts/**",
         "apps/**/*auth*",
