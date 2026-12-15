@@ -30,7 +30,7 @@
     "@trpc/server": "catalog:",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "jsdom": "^30.1.1",
+    "jsdom": "^31.0.1",
     "sass-embedded": "^1.108.2",
     "vite": "^8.4.2",
     "vitest": "catalog:"
