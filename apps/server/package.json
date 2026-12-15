@@ -20,27 +20,27 @@
   },
   "dependencies": {
     "@azure/communication-email": "^1.1.0",
-    "@azure/identity": "^4.13.3",
+    "@azure/identity": "^4.14.1",
     "@bardery/schemas": "workspace:*",
     "@trpc/server": "catalog:",
     "better-auth": "catalog:",
     "cors": "^2.8.6",
-    "drizzle-orm": "^0.45.3",
-    "express": "^5.2.1",
-    "nodemailer": "^10.1.1",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "nodemailer": "^10.6.4",
     "pg": "^8.23.1",
     "pg-connection-string": "^2.14.1",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@testcontainers/postgresql": "^12.2.0",
+    "@testcontainers/postgresql": "^12.2.2",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "catalog:",
     "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^0.31.11",
-    "tsdown": "^0.23.0",
+    "tsdown": "^0.23.9",
     "vitest": "catalog:"
   }
 }
