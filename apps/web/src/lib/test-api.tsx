@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createTRPCClient, httpLink } from "@trpc/client";
+import { createTRPCClient, httpLink, routerType } from "@trpc/client";
 import type { ReactNode } from "react";
 
 import type { AppRouter } from "@bardery/server/router";
@@ -24,7 +24,8 @@ export function fakeAuth(overrides: Partial<Auth> = {}): Auth {
 export function withMockApi(answers: Record<string, () => unknown>, auth: Auth = fakeAuth()) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   // A real client over a fake network: every call answers from `answers` as the server would.
-  const client = createTRPCClient<AppRouter>({
+  const client = createTRPCClient({
+    router: routerType<AppRouter>(),
     links: [
       httpLink({
         url: "http://api.test/trpc",
