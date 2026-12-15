@@ -8,7 +8,29 @@
     // A disable comment that no longer suppresses anything is an error.
     "reportUnusedDisableDirectives": "error"
   },
+  // Bardery's own rules (tools/lint-rules). Nx's module boundaries rule can't load here: it needs
+  // typescript-eslint, which needs TypeScript's JS API, and TypeScript 7 has none. Check again once
+  // TypeScript 7.1 is stable and installed here: if the Nx rule loads then, use it instead.
+  "jsPlugins": ["./tools/lint-rules/src/module-boundaries.ts"],
   "rules": {
+    // Imports between projects follow their Nx tags: apps and tools use libs, and a client uses its own
+    // and shared libs. An app is never imported at runtime; `import type` is allowed (the server's router).
+    "bardery/module-boundaries": [
+      "error",
+      {
+        "depConstraints": [
+          { "sourceTag": "type:app", "onlyDependOnLibsWithTags": ["type:lib"] },
+          { "sourceTag": "type:lib", "onlyDependOnLibsWithTags": ["type:lib"] },
+          { "sourceTag": "type:tool", "onlyDependOnLibsWithTags": ["type:lib"] },
+          { "sourceTag": "scope:shared", "onlyDependOnLibsWithTags": ["scope:shared"] },
+          { "sourceTag": "scope:web", "onlyDependOnLibsWithTags": ["scope:web", "scope:shared"] },
+          {
+            "sourceTag": "scope:server",
+            "onlyDependOnLibsWithTags": ["scope:server", "scope:shared"]
+          }
+        ]
+      }
+    ],
     // A deprecated API fails lint, so it is replaced when the update lands, not when it is removed.
     "typescript/no-deprecated": "error"
   },
@@ -285,10 +307,11 @@
     },
     // The packages' allowed dependencies, as decided in docs/grilling/2026-09-24-technical-session.md,
     // Repo and tooling section: schemas → utils; the server uses schemas, utils and i18n only.
-    // The same rules sit in the Nx tags of each project.json. The server's allowlist is the first server
-    // override above, repeated in each layer override.
+    // The Nx tags (bardery/module-boundaries above) can't say this much: schemas and the client package
+    // are both shared libs. The server's allowlist is the first server override above, repeated in each
+    // layer override.
     {
-      "files": ["packages/shared/schemas/**"],
+      "files": ["libs/shared/schemas/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -297,25 +320,6 @@
               {
                 "group": ["@bardery/**", "!@bardery/utils"],
                 "message": "schemas may import only @bardery/utils (see the package rules in .oxlintrc.json)."
-              }
-            ]
-          }
-        ]
-      }
-    },
-    // The web app gets the server's router type for its tRPC client and nothing else from the server:
-    // `import type` passes, any import that exists at runtime fails.
-    {
-      "files": ["apps/web/**"],
-      "rules": {
-        "no-restricted-imports": [
-          "error",
-          {
-            "patterns": [
-              {
-                "group": ["@bardery/server", "@bardery/server/**"],
-                "allowTypeImports": true,
-                "message": "The web app may only `import type` from the server, never runtime code."
               }
             ]
           }

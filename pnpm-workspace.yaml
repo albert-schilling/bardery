@@ -1,7 +1,7 @@
 packages:
   - apps/*
-  - packages/*
-  - packages/shared/*
+  - libs/*
+  - libs/shared/*
   - tools/*
 
 # Versions that several projects share, referenced as "catalog:".

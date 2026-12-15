@@ -1,0 +1,7 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "lint-rules",
+  "projectType": "library",
+  "sourceRoot": "tools/lint-rules/src",
+  "tags": ["type:tool", "scope:shared"]
+}
