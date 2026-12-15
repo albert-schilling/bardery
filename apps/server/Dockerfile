@@ -13,7 +13,7 @@ RUN --mount=type=secret,id=extra-ca,required=false \
   NODE_EXTRA_CA_CERTS=/run/secrets/extra-ca npm install --global "$(node --print 'require("./package.json").packageManager')"
 # The manifest comes before the source, so a change to the source alone reuses the cached install.
 COPY apps/server/package.json apps/server/
-COPY packages/shared/schemas/package.json packages/shared/schemas/
+COPY libs/shared/schemas/package.json libs/shared/schemas/
 # No install scripts: the root's `prepare` installs git hooks, and the server's dependencies need none.
 # The `...` also installs the workspace packages the server depends on; without it their own dependencies
 # are missing at build time and end up external to the bundle.
@@ -21,7 +21,7 @@ RUN --mount=type=secret,id=extra-ca,required=false \
   NODE_EXTRA_CA_CERTS=/run/secrets/extra-ca pnpm install --frozen-lockfile --ignore-scripts --filter "@bardery/server..."
 COPY tsconfig.base.json ./
 COPY apps/server/ apps/server/
-COPY packages/shared/schemas/ packages/shared/schemas/
+COPY libs/shared/schemas/ libs/shared/schemas/
 RUN pnpm --filter @bardery/server build
 
 FROM node:26.14.0-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb

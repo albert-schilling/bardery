@@ -17,7 +17,7 @@ Everything on the way is production-shaped, just thin: layered server code (Q46)
 
 ## In scope
 
-- `apps/web`, `apps/server` and `packages/shared/schemas` in a pnpm + Nx workspace (Q48).
+- `apps/web`, `apps/server` and `libs/shared/schemas` in a pnpm + Nx workspace (Q48).
 - The **staging** environment only, on Azure in `swedencentral` (ADR 0004, Q38).
 - Sign-in with an email one-time code through Better Auth, sent by Azure Communication Services from `mail.bardery.app` (Q40, Q93). Invite codes, created with the admin CLI (Q76).
 - Creating one Profile: name and birth date.
@@ -59,7 +59,7 @@ One issue per slice, merged in this order. Each slice leaves `main` working and,
 | 4   | **CI and CD for the web app**: OIDC federation to Entra ID for the workflow from slice 1b, Terraform checks and plans, and deploying the web app on merge.                                                                              | A merged PR changes the page on staging with no manual step.                                               |
 | 5   | **Server**: `apps/server` with Express 5 and a `/health` route, the Q46 folder layout and its import rules, a Dockerfile.                                                                                                               | The container answers `/health` locally; the layer rules fail on a wrong import.                           |
 | 6   | **Server hosting**: Container Apps environment and `api` app, `api.staging.bardery.app`, image pushed to GHCR by CI.                                                                                                                    | `https://api.staging.bardery.app/health` answers after a merge.                                            |
-| 7   | **tRPC end to end**: `packages/shared/schemas`, a `health` procedure, the tRPC client in the web app, CORS for the staging origin.                                                                                                      | The staging page shows the server's health answer.                                                         |
+| 7   | **tRPC end to end**: `libs/shared/schemas`, a `health` procedure, the tRPC client in the web app, CORS for the staging origin.                                                                                                          | The staging page shows the server's health answer.                                                         |
 | 8   | **Database**: Docker Compose with Postgres and pgvector, Drizzle, the first migration, Postgres Flexible Server in Terraform, and a migrations job run by CI before the deploy.                                                         | The `health` procedure reports the database as reachable, locally and on staging.                          |
 | 9   | **Email sending**: Azure Communication Services with `mail.bardery.app` and its DNS records in Terraform; Mailpit locally.                                                                                                              | An email sent from the staging server passes SPF, DKIM and DMARC at Posteo.                                |
 | 10  | **Sign-in**: Better Auth with email one-time codes, session cookies scoped to `bardery.app` (Q89), a sign-in screen, and an authenticated tRPC procedure.                                                                               | A known Account can sign in and out on staging.                                                            |

@@ -3,7 +3,7 @@
   "name": "harness",
   "projectType": "library",
   "sourceRoot": "tools/harness/src",
-  "tags": ["scope:harness"],
+  "tags": ["type:tool", "scope:shared"],
   // The harness test reads the Factory's config, which Nx would otherwise count towards no project,
   // so a change to it alone would skip the test.
   "implicitDependencies": ["agents-config"]

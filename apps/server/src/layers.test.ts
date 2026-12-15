@@ -18,10 +18,13 @@ beforeAll(async () => {
   // doesn't take the copied config as the root one.
   workspace = await realpath(await mkdtemp(join(tmpdir(), "layers-")));
   const config = await readFile(join(repoRoot, ".oxlintrc.json"), "utf8");
-  // Type-aware rules need oxlint-tsgolint next to the config; the layer rules don't.
+  // Type-aware rules need oxlint-tsgolint next to the config; the layer rules don't. The JS plugin's
+  // path is relative to the config, so the copy points at the repo's.
   await writeFile(
     join(workspace, ".oxlintrc.json"),
-    config.replace('"typeAware": true', '"typeAware": false'),
+    config
+      .replace('"typeAware": true', '"typeAware": false')
+      .replace('"./tools/lint-rules/', `"${join(repoRoot, "tools/lint-rules")}/`),
   );
 });
 
@@ -104,26 +107,11 @@ describe("the server's package rules", () => {
   });
 });
 
-// The rules for the packages and the web app live here too: this is the one place that lints probe files.
-describe("the web app's boundary to the server", () => {
-  it("lets the web app import a type from the server", async () => {
-    const source =
-      'import type { AppRouter } from "@bardery/server/router";\nexport type T = AppRouter;\n';
-    expect(await lintSource("apps/web/src", source)).toBe("ok");
-  });
-
-  it("stops the web app importing a runtime value from the server", async () => {
-    const source =
-      'import { appRouter } from "@bardery/server/router";\nexport const r = appRouter;\n';
-    expect(await lintSource("apps/web/src", source)).toContain("no-restricted-imports");
-  });
-});
-
+// The package rules live here too: this is the one place that lints probe files. The web app's
+// boundary to the server is the module-boundaries rule, tested in tools/lint-rules.
 describe("the schemas package's dependencies", () => {
   it("stops @bardery/schemas importing the server's other packages", async () => {
     const source = 'export * from "@bardery/client";\n';
-    expect(await lintSource("packages/shared/schemas/src", source)).toContain(
-      "no-restricted-imports",
-    );
+    expect(await lintSource("libs/shared/schemas/src", source)).toContain("no-restricted-imports");
   });
 });

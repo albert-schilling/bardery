@@ -3,7 +3,7 @@
   "name": "server",
   "projectType": "application",
   "sourceRoot": "apps/server/src",
-  "tags": ["scope:server"],
+  "tags": ["type:app", "scope:server"],
   "targets": {
     "migrate-database": {
       "dependsOn": ["build"]

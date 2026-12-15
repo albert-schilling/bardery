@@ -21,7 +21,6 @@ Rules only this repo has, and where it deviates from the other convention files.
 
 The conventions say where these are going. Until the change lands, follow the code as it is:
 
-- Shared packages live in `packages/`, not `libs/`, and only have `scope:` tags. Package rules are `no-restricted-imports` patterns in `.oxlintrc.json`, not the Nx module boundaries rule.
 - Type checks run plain `tsc` per project. `tsconfig.base.json` leaves module settings to each project.
 - Imports use the `~/` alias (set in `tsconfig.json` and the Vite config), without file extensions.
 - The web app runs on React Router.

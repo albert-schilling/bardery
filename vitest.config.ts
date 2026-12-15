@@ -4,7 +4,7 @@ export default defineConfig({
   test: {
     projects: [
       "apps/*/vitest.config.ts",
-      "packages/shared/*/vitest.config.ts",
+      "libs/shared/*/vitest.config.ts",
       "tools/*/vitest.config.ts",
     ],
   },
