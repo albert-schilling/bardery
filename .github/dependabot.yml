@@ -34,6 +34,10 @@ updates:
     cooldown: { default-days: 7 }
     groups:
       docker-compose: { update-types: [minor, patch] }
+    ignore:
+      # Staging's Azure Postgres offers pgvector 0.8 only; local and test databases match it.
+      - dependency-name: "pgvector/pgvector"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: terraform
     directories: ["/infra/envs/*"]
