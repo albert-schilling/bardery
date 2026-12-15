@@ -1,14 +1,35 @@
-# Tooling
+# Bardery
+
+Rules only this repo has, and where it deviates from the other convention files.
 
 ## Commands
 
-Node and pnpm versions are pinned in `.node-version` and `package.json`.
-
 - `pnpm install`: also installs the lefthook git hooks, which format and lint staged files.
-- `pnpm validate`: everything CI's `checks` job runs: `format:check`, `lint`, and the `lint`, `typecheck`, `test`, `build`, `test-image` and `check-migrations` targets of the projects affected since `main`. The server's tests and the image tests need Docker.
+- `pnpm validate`: everything CI's `checks` job runs (see [`nx-monorepo.md`](nx-monorepo.md)). The server's tests and the image tests need Docker.
+- `pnpm validate:repo`: `format:check` and `lint` over the whole repo.
 - `pnpm format` / `pnpm format:check`: oxfmt.
 - `pnpm lint`: oxlint, with type-aware rules.
 - `pnpm nx show projects`, `pnpm nx run-many -t <target>`: project tasks.
+
+## Deviations
+
+- **The server is organized by layer, not by feature:** routers → services → repositories, providers and domain; jobs → services; repositories → db. Decided in [`docs/grilling/2026-09-24-technical-session.md`](../grilling/2026-09-24-technical-session.md), Backend section, and enforced in `.oxlintrc.json`. Pure domain rules live in `domain/`.
+- **The web app imports the server's router type.** tRPC clients infer their types from the server's router ([ADR 0003](../adr/0003-trpc-instead-of-rest.md)), so `apps/web` may `import type` from `@bardery/server`, never runtime code. The server builds those types (`typecheck` depends on `^build`).
+- **Better Auth's tables** (`user`, `session`, `account`, `verification`, `rate_limit`) keep the names and text IDs Better Auth gives them. Only Better Auth and the repositories touch them. Every application table follows [`postgres.md`](postgres.md).
+
+## Not migrated yet
+
+The conventions say where these are going. Until the change lands, follow the code as it is:
+
+- Shared packages live in `packages/`, not `libs/`, and only have `scope:` tags. Package rules are `no-restricted-imports` patterns in `.oxlintrc.json`, not the Nx module boundaries rule.
+- Type checks run plain `tsc` per project. `tsconfig.base.json` leaves module settings to each project.
+- Imports use the `~/` alias (set in `tsconfig.json` and the Vite config), without file extensions.
+- The web app runs on React Router.
+- `docs/data-model.md` and `docs/architecture.md` don't exist yet.
+
+## Pull requests
+
+- Add the harness log entries to [`docs/harness-log.md`](../harness-log.md) in the PR that caused them, as a commit after the PR is opened, so the entry carries its number. Don't wait for the merge.
 
 ## The Factory
 
@@ -21,13 +42,8 @@ A person starts a run with `/factory <issue>`. What stays in Bardery is its own 
 - `testFiles` also covers test helpers (`test-*.ts`, `test-*.tsx`, `test-*.sh`) and Vitest configs and setup files, because changing them can make a failing test pass. The harness's `factory-config.test.ts` fails if a tracked file named like one of them is missing from the globs.
 - `riskTiers`: for each changed path the first rule that matches sets its tier, so the high-tier paths come before the low-tier docs and tests; the change takes its paths' highest tier.
 
-Nx counts a file towards no project unless it lies under a project's folder, so a change only to `.agents/factory.json` would skip the harness test that checks it. `.agents/project.json` makes `.agents/` a project without targets, and the harness depends on it (`implicitDependencies` in `tools/harness/project.json`).
+`.agents/project.json` makes `.agents/` a project without targets, and the harness depends on it (`implicitDependencies` in `tools/harness/project.json`), so a change only to `.agents/factory.json` still runs the harness test that checks it.
 
-## Gotchas
+## Findings
 
-- oxfmt formats SCSS and CSS (checked with oxfmt 0.70), so it owns formatting of styles; Stylelint only lints them.
-- A nested `.oxlintrc.json` replaces the root one instead of merging with it. Even with `extends` it loses the root's path-based `overrides`, so per-folder rules go in the root config with paths from the repo root.
-- A package script whose name is an Nx command (`migrate`, `release`, `graph`, …) can't be run as `pnpm nx <name> <project>`: Nx runs its own command. Name targets so they don't shadow one.
-- oxlint's regexes (e.g. `no-restricted-imports` `regex` patterns) have no lookahead; a pattern with `(?!…)` silently matches nothing. Use `group` patterns with `!` negation instead.
 - In a Claude Code cloud session, npm is reachable, but through an egress gateway that re-signs TLS with its own CA. The host trusts it (`NODE_EXTRA_CA_CERTS` points at the bundle); a Docker build doesn't, so its `npm install` fails with `SELF_SIGNED_CERT_IN_CHAIN`. The server's `test-image.sh` passes `NODE_EXTRA_CA_CERTS` to the build as the optional `extra-ca` secret, which the Dockerfile's install steps use; CI sets no such variable and builds as before. Docker's daemon may not be running in a fresh session: start `dockerd`. Image pulls from Docker Hub can hit its anonymous rate limit there; pull the image from `mirror.gcr.io` and tag it with the Docker Hub name.
-- A git worktree inside the repository (a Factory run's, under `.claude/worktrees/`) holds a second copy of every `project.json`, so Nx refuses to start and oxfmt checks every file twice. `.gitignore` excludes `.claude/worktrees/`, which all three tools respect.

@@ -32,7 +32,7 @@ check() {
   fi
 }
 
-check "GET /health" '{"status":"ok","version":"test-version"}' "$(curl --silent "$url/health")"
+check "GET /health" '{"status":"OK","version":"test-version"}' "$(curl --silent "$url/health")"
 check "runs as non-root" node "$(docker exec "$container" whoami)"
 check "ships only the bundle" dist "$(docker exec "$container" ls)"
 check "has no npm" absent "$(docker exec "$container" sh -c 'command -v npm || echo absent')"

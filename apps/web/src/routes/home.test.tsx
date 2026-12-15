@@ -18,20 +18,20 @@ function renderHome(answers: Record<string, () => unknown>, auth = fakeAuth()) {
 
 describe("Home", () => {
   it("greets Bardery in a heading", () => {
-    renderHome({ health: () => ({ status: "ok", version: "x" }) });
+    renderHome({ health: () => ({ status: "OK", version: "x" }) });
 
     expect(screen.getByRole("heading", { level: 1, name: "Hello, Bardery" })).toBeInTheDocument();
   });
 
   it("says who is signed in", async () => {
-    renderHome({ health: () => ({ status: "ok", version: "x" }) });
+    renderHome({ health: () => ({ status: "OK", version: "x" }) });
 
     expect(await screen.findByText("Signed in as parent@example.com")).toBeInTheDocument();
   });
 
   it("signs out and goes to the sign-in page", async () => {
     const signOut = vi.fn(async () => {});
-    renderHome({ health: () => ({ status: "ok", version: "x" }) }, fakeAuth({ signOut }));
+    renderHome({ health: () => ({ status: "OK", version: "x" }) }, fakeAuth({ signOut }));
 
     fireEvent.click(await screen.findByRole("button", { name: "Sign out" }));
 
@@ -43,7 +43,7 @@ describe("Home", () => {
     const signOut = async () => {
       throw new Error("Something went wrong. Try again.");
     };
-    renderHome({ health: () => ({ status: "ok", version: "x" }) }, fakeAuth({ signOut }));
+    renderHome({ health: () => ({ status: "OK", version: "x" }) }, fakeAuth({ signOut }));
 
     fireEvent.click(await screen.findByRole("button", { name: "Sign out" }));
 
@@ -52,9 +52,9 @@ describe("Home", () => {
   });
 
   it("shows the server's health answer", async () => {
-    renderHome({ health: () => ({ status: "ok", version: "abc123" }) });
+    renderHome({ health: () => ({ status: "OK", version: "abc123" }) });
 
-    expect(await screen.findByText("Server is ok, version abc123")).toBeInTheDocument();
+    expect(await screen.findByText("Server is OK, version abc123")).toBeInTheDocument();
   });
 
   it("says so when the server doesn't answer", async () => {

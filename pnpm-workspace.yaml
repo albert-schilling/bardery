@@ -4,6 +4,18 @@ packages:
   - packages/shared/*
   - tools/*
 
+# Versions that several projects share, referenced as "catalog:".
+catalog:
+  "@trpc/server": ^11.19.0
+  "@types/node": ^26.6.3
+  better-auth: ^1.7.11
+  vitest: ^5.0.3
+  zod: ^4.6.5
+
+# Seven days in minutes: hijacked releases are usually caught within days. For an urgent security
+# fix, add that exact version to minimumReleaseAgeExclude and remove it again later.
+minimumReleaseAge: 10080
+
 # No dependency needs its install script; list each new one here as `false`.
 allowBuilds:
   "@parcel/watcher": false

@@ -12,6 +12,6 @@ describe("health", () => {
     const accounts = { get: () => Promise.reject(new Error("not called")) };
     const caller = appRouter.createCaller({ services: { accounts, health }, session: null });
 
-    expect(await caller.health()).toEqual({ status: "ok", version: "abc123", database: "up" });
+    expect(await caller.health()).toEqual({ status: "OK", version: "abc123", database: "UP" });
   });
 });

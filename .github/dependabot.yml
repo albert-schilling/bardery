@@ -1,0 +1,43 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    # Composite actions need their own entry.
+    directories: ["/", "/.github/actions/*"]
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      github-actions: { update-types: [minor, patch] }
+
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      npm: { update-types: [minor, patch] }
+    ignore:
+      # Nx minors and majors ship code migrations that only `nx migrate` runs.
+      - dependency-name: "nx"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "@nx/*"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+
+  - package-ecosystem: docker
+    directories: ["/apps/server", "/apps/web"]
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      docker: { update-types: [minor, patch] }
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      docker-compose: { update-types: [minor, patch] }
+
+  - package-ecosystem: terraform
+    directories: ["/infra/envs/*"]
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      terraform: { update-types: [minor, patch] }

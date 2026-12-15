@@ -17,7 +17,7 @@ export function createApp(config: Config, services: Services, auth: Auth): expre
   // The container probes' endpoint. It doesn't ask the database, so a database outage doesn't get
   // the api restarted; the `health` procedure reports the database.
   app.get("/health", (_req, res) => {
-    res.json({ status: "ok", version: config.VERSION });
+    res.json({ status: "OK", version: config.VERSION });
   });
 
   // Sending and checking sign-in codes, and signing out. Better Auth reads the body itself.

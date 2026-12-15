@@ -13,7 +13,7 @@ export function createHealthService(deps: {
   return {
     async check() {
       const reachable = await deps.repository.isDatabaseReachable();
-      return { status: "ok", version: deps.version, database: reachable ? "up" : "down" };
+      return { status: "OK", version: deps.version, database: reachable ? "UP" : "DOWN" };
     },
   };
 }
