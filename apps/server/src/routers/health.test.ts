@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { appRouter } from "~/routers";
-import { createHealthService } from "~/services/health";
+import { appRouter } from "./index.ts";
+import { createHealthService } from "#/services/health.ts";
 
 describe("health", () => {
   it("answers with its status, the running version and the database's state", async () => {

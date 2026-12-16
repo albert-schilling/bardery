@@ -1,6 +1,6 @@
-import { health } from "~/routers/health";
-import { me } from "~/routers/me";
-import { router } from "~/routers/trpc";
+import { health } from "./health.ts";
+import { me } from "./me.ts";
+import { router } from "./trpc.ts";
 
 export const appRouter = router({ health, me });
 

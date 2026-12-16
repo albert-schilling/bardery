@@ -3,11 +3,11 @@ import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
 import cors from "cors";
 import express from "express";
 
-import type { Auth } from "~/auth";
-import type { Config } from "~/config";
-import { corsOptions } from "~/cors";
-import { appRouter } from "~/routers";
-import type { Services } from "~/services";
+import type { Auth } from "./auth.ts";
+import type { Config } from "./config.ts";
+import { corsOptions } from "./cors.ts";
+import { appRouter } from "#/routers/index.ts";
+import type { Services } from "#/services/index.ts";
 
 export function createApp(config: Config, services: Services, auth: Auth): express.Express {
   const app = express();

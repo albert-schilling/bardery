@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Navigate, Outlet } from "react-router";
 
-import { useTRPC } from "~/lib/trpc";
+import { useTRPC } from "#/lib/trpc.ts";
 
 /** Shows its pages to a signed-in Account only, and sends anyone else to the sign-in page. */
 export default function SignedIn() {

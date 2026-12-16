@@ -1,8 +1,8 @@
 import { sql } from "drizzle-orm";
 import { expect, it } from "vitest";
 
-import { connectDatabase } from "~/db/client";
-import { createTestDatabase } from "~/db/test-database";
+import { connectDatabase } from "./client.ts";
+import { createTestDatabase } from "./test-database.ts";
 
 // On Azure the URL names no password and an Entra token is the password, fetched per connection.
 it("signs in with the password function when the URL has no password", async () => {

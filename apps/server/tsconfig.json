@@ -4,10 +4,6 @@
   "exclude": ["dist"],
   "compilerOptions": {
     "lib": ["ES2025"],
-    "types": ["node"],
-    // Lets source import across folders through `~/`; tsdown resolves it at build time.
-    "paths": {
-      "~/*": ["./src/*"]
-    }
+    "types": ["node"]
   }
 }

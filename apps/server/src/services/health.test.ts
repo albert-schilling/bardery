@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { createHealthService } from "~/services/health";
+import { createHealthService } from "./health.ts";
 
 describe("the health service", () => {
   it.each([

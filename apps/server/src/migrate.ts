@@ -3,8 +3,8 @@ import { fileURLToPath } from "node:url";
 
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 
-import { ConfigError, loadConfig } from "~/config";
-import { connectDatabase, entraToken } from "~/db/client";
+import { ConfigError, loadConfig } from "./config.ts";
+import { connectDatabase, entraToken } from "#/db/client.ts";
 
 // Beside this file in the source, and beside the bundle in the image (apps/server/Dockerfile).
 const migrationsFolder = fileURLToPath(new URL("db/migrations", import.meta.url));

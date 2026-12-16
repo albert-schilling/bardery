@@ -1,6 +1,6 @@
 import { accountSchema } from "@bardery/schemas";
 
-import { protectedProcedure } from "~/routers/trpc";
+import { protectedProcedure } from "./trpc.ts";
 
 export const me = protectedProcedure
   .output(accountSchema)

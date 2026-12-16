@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { runAdmin, UsageError } from "~/admin/run";
-import type { Email } from "~/providers/email-sender";
+import { runAdmin, UsageError } from "./run.ts";
+import type { Email } from "#/providers/email-sender.ts";
 
 function setup() {
   const sent: Email[] = [];

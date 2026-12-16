@@ -36,10 +36,14 @@
   },
   "overrides": [
     {
-      // Apps import across folders by the `~/` alias, so moving a file doesn't break its imports.
-      "files": ["apps/**"],
+      // Imports name their file: `./` in the same folder, the package's `#/` (its `src/`) elsewhere,
+      // so moving a file doesn't break the imports of its neighbours.
+      "files": ["**/*.ts", "**/*.tsx"],
       "plugins": ["import"],
-      "rules": { "import/no-relative-parent-imports": "error" }
+      "rules": {
+        "import/no-relative-parent-imports": "error",
+        "import/extensions": ["error", "always", { "ignorePackages": true }]
+      }
     },
     // Every file of the server, including those outside the layer folders. The layer overrides below
     // repeat this pattern, because a rule set in a later override replaces an earlier one.
@@ -91,7 +95,7 @@
                 "message": "The server may import only @bardery/schemas, utils and i18n (see the package rules in .oxlintrc.json)."
               },
               {
-                "group": ["~/**", "!~/routers", "!~/routers/**", "!~/services", "!~/services/**"],
+                "group": ["#/**", "!#/routers", "!#/routers/**", "!#/services", "!#/services/**"],
                 "message": "routers/ may import only services/ (see the server's layers in .oxlintrc.json)."
               }
             ]
@@ -120,15 +124,15 @@
               },
               {
                 "group": [
-                  "~/**",
-                  "!~/services",
-                  "!~/services/**",
-                  "!~/repositories",
-                  "!~/repositories/**",
-                  "!~/providers",
-                  "!~/providers/**",
-                  "!~/domain",
-                  "!~/domain/**"
+                  "#/**",
+                  "!#/services",
+                  "!#/services/**",
+                  "!#/repositories",
+                  "!#/repositories/**",
+                  "!#/providers",
+                  "!#/providers/**",
+                  "!#/domain",
+                  "!#/domain/**"
                 ],
                 "message": "services/ may import only repositories/, providers/ and domain/ (see the server's layers in .oxlintrc.json)."
               }
@@ -157,7 +161,7 @@
                 "message": "The server may import only @bardery/schemas, utils and i18n (see the package rules in .oxlintrc.json)."
               },
               {
-                "group": ["~/**", "!~/repositories", "!~/repositories/**", "!~/db", "!~/db/**"],
+                "group": ["#/**", "!#/repositories", "!#/repositories/**", "!#/db", "!#/db/**"],
                 "message": "repositories/ may import only db/ (see the server's layers in .oxlintrc.json)."
               }
             ]
@@ -185,7 +189,7 @@
                 "message": "The server may import only @bardery/schemas, utils and i18n (see the package rules in .oxlintrc.json)."
               },
               {
-                "group": ["~/**", "!~/providers", "!~/providers/**"],
+                "group": ["#/**", "!#/providers", "!#/providers/**"],
                 "message": "providers/ imports no other folder (see the server's layers in .oxlintrc.json)."
               }
             ]
@@ -213,7 +217,7 @@
                 "message": "The server may import only @bardery/schemas, utils and i18n (see the package rules in .oxlintrc.json)."
               },
               {
-                "group": ["~/**", "!~/jobs", "!~/jobs/**", "!~/services", "!~/services/**"],
+                "group": ["#/**", "!#/jobs", "!#/jobs/**", "!#/services", "!#/services/**"],
                 "message": "jobs/ may import only services/ (see the server's layers in .oxlintrc.json)."
               }
             ]
@@ -241,7 +245,7 @@
                 "message": "The server may import only @bardery/schemas, utils and i18n (see the package rules in .oxlintrc.json)."
               },
               {
-                "group": ["~/**", "!~/prompts", "!~/prompts/**"],
+                "group": ["#/**", "!#/prompts", "!#/prompts/**"],
                 "message": "prompts/ imports no other folder (see the server's layers in .oxlintrc.json)."
               }
             ]
@@ -269,7 +273,7 @@
                 "message": "The server may import only @bardery/schemas, utils and i18n (see the package rules in .oxlintrc.json)."
               },
               {
-                "group": ["~/**", "!~/db", "!~/db/**"],
+                "group": ["#/**", "!#/db", "!#/db/**"],
                 "message": "db/ imports no other folder (see the server's layers in .oxlintrc.json)."
               }
             ]
@@ -297,7 +301,7 @@
                 "message": "The server may import only @bardery/schemas, utils and i18n (see the package rules in .oxlintrc.json)."
               },
               {
-                "group": ["~/**", "!~/domain", "!~/domain/**"],
+                "group": ["#/**", "!#/domain", "!#/domain/**"],
                 "message": "domain/ imports no other folder (see the server's layers in .oxlintrc.json)."
               }
             ]

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { createAzureEmailSender } from "~/providers/azure-email-sender";
+import { createAzureEmailSender } from "./azure-email-sender.ts";
 
 const email = { to: "me@example.com", subject: "Hello", text: "Body" };
 

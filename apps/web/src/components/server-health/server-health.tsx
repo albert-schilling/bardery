@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { useTRPC } from "~/lib/trpc";
+import { useTRPC } from "#/lib/trpc.ts";
 
 import "./server-health.scss";
 

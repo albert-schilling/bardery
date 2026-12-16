@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { type RunningServer, startServer } from "~/server";
+import { type RunningServer, startServer } from "./server.ts";
 
 // Nothing listens on port 1, so the database is unreachable at once.
 const config = {

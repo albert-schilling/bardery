@@ -2,6 +2,9 @@
   "name": "@bardery/web",
   "private": true,
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "scripts": {
     "dev": "react-router dev",
     "build": "react-router build",
@@ -30,9 +33,9 @@
     "@trpc/server": "catalog:",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "jsdom": "^31.0.1",
+    "jsdom": "catalog:",
     "sass-embedded": "^1.108.2",
-    "vite": "^8.4.2",
+    "vite": "catalog:",
     "vitest": "catalog:"
   }
 }

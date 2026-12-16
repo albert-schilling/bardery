@@ -13,6 +13,8 @@
     "prepare": "lefthook install"
   },
   "devDependencies": {
+    "@types/node": "catalog:",
+    "jsdom": "catalog:",
     "lefthook": "^2.3.2",
     "nx": "^23.3.3",
     "oxfmt": "^0.82.0",

@@ -1,6 +1,6 @@
 import type { Account } from "@bardery/schemas";
 
-import type { AccountRepository } from "~/repositories/accounts";
+import type { AccountRepository } from "#/repositories/accounts.ts";
 
 export interface AccountService {
   /** The Account with this ID; a signed-in session always has one, so a missing one is a bug. */

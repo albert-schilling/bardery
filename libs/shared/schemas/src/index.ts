@@ -1,3 +1,3 @@
-export { type Account, accountSchema } from "./account";
-export { type Health, healthSchema } from "./health";
-export { signInCodeLifetimeMinutes } from "./sign-in";
+export { type Account, accountSchema } from "./account.ts";
+export { type Health, healthSchema } from "./health.ts";
+export { signInCodeLifetimeMinutes } from "./sign-in.ts";

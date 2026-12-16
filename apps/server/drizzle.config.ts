@@ -1,6 +1,6 @@
 import { defineConfig } from "drizzle-kit";
 
-import { loadConfig } from "./src/config";
+import { loadConfig } from "#/config.ts";
 
 export default defineConfig({
   dialect: "postgresql",

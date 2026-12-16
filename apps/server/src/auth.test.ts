@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { createAuth } from "~/auth";
-import { loadConfig } from "~/config";
-import { connectDatabase } from "~/db/client";
-import { createSignInService } from "~/services/sign-in";
+import { createAuth } from "./auth.ts";
+import { loadConfig } from "./config.ts";
+import { connectDatabase } from "#/db/client.ts";
+import { createSignInService } from "#/services/sign-in.ts";
 
 // Building Better Auth doesn't connect, so an unreachable database is enough.
 const { db } = connectDatabase({ url: "postgres://bardery@127.0.0.1:1/bardery" });

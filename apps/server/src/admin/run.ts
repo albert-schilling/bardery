@@ -1,4 +1,4 @@
-import type { EmailSender } from "~/providers/email-sender";
+import type { EmailSender } from "#/providers/email-sender.ts";
 
 export interface AdminContext {
   emailSender: EmailSender;

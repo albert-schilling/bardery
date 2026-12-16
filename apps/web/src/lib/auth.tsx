@@ -2,7 +2,7 @@ import { createAuthClient } from "better-auth/client";
 import { emailOTPClient } from "better-auth/client/plugins";
 import { createContext, type ReactNode, useContext } from "react";
 
-import { missingApiUrl, resolveApiUrl } from "~/lib/trpc";
+import { missingApiUrl, resolveApiUrl } from "./trpc.ts";
 
 /** Signing in with an email code, and out. Each call rejects with a message to show. */
 export interface Auth {

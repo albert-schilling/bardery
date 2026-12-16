@@ -1,18 +1,18 @@
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 
-import { createApp } from "~/app";
-import { createAuth } from "~/auth";
-import type { Config } from "~/config";
-import { connectDatabase, entraToken } from "~/db/client";
-import { createEmailSender } from "~/email";
-import type { EmailSender } from "~/providers/email-sender";
-import { createAccountRepository } from "~/repositories/accounts";
-import { createHealthRepository } from "~/repositories/health";
-import { createSignInCodeRequestRepository } from "~/repositories/sign-in-code-requests";
-import { createAccountService } from "~/services/accounts";
-import { createHealthService } from "~/services/health";
-import { createSignInService } from "~/services/sign-in";
+import { createApp } from "./app.ts";
+import { createAuth } from "./auth.ts";
+import type { Config } from "./config.ts";
+import { connectDatabase, entraToken } from "#/db/client.ts";
+import { createEmailSender } from "./email.ts";
+import type { EmailSender } from "#/providers/email-sender.ts";
+import { createAccountRepository } from "#/repositories/accounts.ts";
+import { createHealthRepository } from "#/repositories/health.ts";
+import { createSignInCodeRequestRepository } from "#/repositories/sign-in-code-requests.ts";
+import { createAccountService } from "#/services/accounts.ts";
+import { createHealthService } from "#/services/health.ts";
+import { createSignInService } from "#/services/sign-in.ts";
 
 export interface RunningServer {
   port: number;

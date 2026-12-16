@@ -1,6 +1,6 @@
 import { initTRPC, TRPCError } from "@trpc/server";
 
-import type { Services } from "~/services";
+import type { Services } from "#/services/index.ts";
 
 export interface Session {
   accountId: string;

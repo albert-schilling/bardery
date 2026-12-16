@@ -1,8 +1,8 @@
 import { signInCodeLifetimeMinutes } from "@bardery/schemas";
 
-import type { AccountRepository } from "~/repositories/accounts";
-import type { SignInCodeRequestRepository } from "~/repositories/sign-in-code-requests";
-import type { EmailSender } from "~/providers/email-sender";
+import type { AccountRepository } from "#/repositories/accounts.ts";
+import type { SignInCodeRequestRepository } from "#/repositories/sign-in-code-requests.ts";
+import type { EmailSender } from "#/providers/email-sender.ts";
 
 // Each code allows a few attempts, so this also bounds how fast an address's codes can be guessed.
 const maxCodesPerHour = 5;

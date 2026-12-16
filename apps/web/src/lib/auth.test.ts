@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { createAuth } from "~/lib/auth";
+import { createAuth } from "./auth.tsx";
 
 /** A fetch that answers every request with `body` and `status`, and keeps the requests. */
 function fakeFetch(status: number, body: object) {

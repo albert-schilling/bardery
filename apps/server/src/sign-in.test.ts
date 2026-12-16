@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { type Config, loadConfig } from "~/config";
-import { connectDatabase } from "~/db/client";
-import { session } from "~/db/schema";
-import { createTestDatabase, migrateTestDatabase, type TestDatabase } from "~/db/test-database";
-import type { Email, EmailSender } from "~/providers/email-sender";
-import { type RunningServer, startServer } from "~/server";
+import { type Config, loadConfig } from "./config.ts";
+import { connectDatabase } from "#/db/client.ts";
+import { session } from "#/db/schema.ts";
+import { createTestDatabase, migrateTestDatabase, type TestDatabase } from "#/db/test-database.ts";
+import type { Email, EmailSender } from "#/providers/email-sender.ts";
+import { type RunningServer, startServer } from "./server.ts";
 
 const allowed = "parent@example.com";
 const webApp = "http://localhost:5173";

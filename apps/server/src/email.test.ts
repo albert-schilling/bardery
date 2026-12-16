@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { loadConfig } from "~/config";
-import { createEmailSender } from "~/email";
-import { createAzureEmailSender } from "~/providers/azure-email-sender";
-import { createSmtpEmailSender } from "~/providers/smtp-email-sender";
+import { loadConfig } from "./config.ts";
+import { createEmailSender } from "./email.ts";
+import { createAzureEmailSender } from "#/providers/azure-email-sender.ts";
+import { createSmtpEmailSender } from "#/providers/smtp-email-sender.ts";
 
 // The adapters are replaced to see which one gets built; their own tests cover how they send.
-vi.mock("~/providers/smtp-email-sender", () => ({ createSmtpEmailSender: vi.fn(() => ({})) }));
-vi.mock("~/providers/azure-email-sender", () => ({ createAzureEmailSender: vi.fn(() => ({})) }));
+vi.mock("#/providers/smtp-email-sender.ts", () => ({ createSmtpEmailSender: vi.fn(() => ({})) }));
+vi.mock("#/providers/azure-email-sender.ts", () => ({ createAzureEmailSender: vi.fn(() => ({})) }));
 
 describe("createEmailSender", () => {
   beforeEach(() => vi.clearAllMocks());

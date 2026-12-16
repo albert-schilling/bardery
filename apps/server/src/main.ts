@@ -1,5 +1,5 @@
-import { ConfigError, loadConfig } from "~/config";
-import { startServer } from "~/server";
+import { ConfigError, loadConfig } from "./config.ts";
+import { startServer } from "./server.ts";
 
 try {
   const config = loadConfig(process.env);

@@ -1,6 +1,6 @@
 import { createTransport } from "nodemailer";
 
-import type { EmailSender } from "~/providers/email-sender";
+import type { EmailSender } from "./email-sender.ts";
 
 export interface SmtpEmailSenderOptions {
   /** For example `smtp://localhost:1025`, where Mailpit listens. */
