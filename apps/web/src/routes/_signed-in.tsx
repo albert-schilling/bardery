@@ -13,8 +13,9 @@ export const Route = createFileRoute("/_signed-in")({
       })
     } catch (error) {
       if (error instanceof TRPCClientError && error.data?.code === "UNAUTHORIZED") {
-        // Back to this page after signing in.
-        throw redirect({ to: "/sign-in", search: { redirect: location.href }, replace: true })
+        // Back to this page after signing in. Home is where signing in goes anyway, so it isn't named.
+        const back = location.href === "/" ? {} : { redirect: location.href }
+        throw redirect({ to: "/sign-in", search: back, replace: true })
       }
       throw error
     }

@@ -13,7 +13,7 @@ describe("the signed-in guard", () => {
     expect(await screen.findByRole("heading", { name: "Hello, Bardery" })).toBeInTheDocument()
   })
 
-  it("sends someone signed out to the sign-in page, to come back after", async () => {
+  it("sends someone signed out to the sign-in page", async () => {
     const router = await renderApp({
       answers: {
         me: () => {
@@ -23,8 +23,8 @@ describe("the signed-in guard", () => {
     })
 
     expect(await screen.findByRole("heading", { name: "Sign in" })).toBeInTheDocument()
-    expect(router.state.location.pathname).toBe("/sign-in")
-    expect(router.state.location.search).toEqual({ redirect: "/" })
+    // Home is where signing in goes anyway, so the address doesn't name it.
+    expect(router.state.location.href).toBe("/sign-in")
   })
 
   it("says so, and shows nothing else, when the server fails", async () => {
