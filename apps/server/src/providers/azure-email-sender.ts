@@ -1,13 +1,13 @@
-import type { EmailClient } from "@azure/communication-email";
+import type { EmailClient } from "@azure/communication-email"
 
-import type { EmailSender } from "./email-sender.ts";
+import type { EmailSender } from "./email-sender.ts"
 
 export interface AzureEmailSenderOptions {
-  client: Pick<EmailClient, "beginSend">;
+  client: Pick<EmailClient, "beginSend">
   /** An address on a domain linked to the client's Communication Service. */
-  from: string;
+  from: string
   /** How long to wait for Azure to hand the mail over before giving up. */
-  timeoutMs?: number;
+  timeoutMs?: number
 }
 
 /**
@@ -24,10 +24,10 @@ export function createAzureEmailSender({
     async send({ to, subject, text }) {
       // One deadline for the request and the polling: a hung token request or a send that never
       // leaves `Running` becomes an error, not a command that waits forever.
-      const abortSignal = AbortSignal.timeout(timeoutMs);
+      const abortSignal = AbortSignal.timeout(timeoutMs)
       // Azure's latest answer, from the send request and each poll after it, so a timeout can say
       // which operation it gave up on and where that operation was.
-      let operation: { id?: string; status?: string } | undefined;
+      let operation: { id?: string; status?: string } | undefined
       try {
         const poller = await client.beginSend(
           {
@@ -38,26 +38,26 @@ export function createAzureEmailSender({
           {
             abortSignal,
             onResponse: (response) => {
-              operation = response.parsedBody as typeof operation;
+              operation = response.parsedBody as typeof operation
             },
           },
-        );
-        const result = await poller.pollUntilDone({ abortSignal });
+        )
+        const result = await poller.pollUntilDone({ abortSignal })
         if (result.status !== "Succeeded") {
           throw new Error(
             `Azure did not send the email: ${result.status} ${result.error?.message ?? ""}`.trim(),
-          );
+          )
         }
       } catch (error) {
-        if (!abortSignal.aborted) throw error;
+        if (!abortSignal.aborted) throw error
         // Azure may still send it: the operation goes on without us.
         throw new Error(
           operation?.id === undefined
             ? `Azure hadn't accepted the email after ${timeoutMs / 1000} s.`
             : `Azure accepted the email (operation ${operation.id}) but hadn't sent it after ${timeoutMs / 1000} s; its last status was ${operation.status ?? "unknown"}.`,
           { cause: error },
-        );
+        )
       }
     },
-  };
+  }
 }

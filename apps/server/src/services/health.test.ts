@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest"
 
-import { createHealthService } from "./health.ts";
+import { createHealthService } from "./health.ts"
 
 describe("the health service", () => {
   it.each([
@@ -10,8 +10,8 @@ describe("the health service", () => {
     const service = createHealthService({
       repository: { isDatabaseReachable: async () => reachable },
       version: "abc123",
-    });
+    })
 
-    expect(await service.check()).toEqual({ status: "OK", version: "abc123", database });
-  });
-});
+    expect(await service.check()).toEqual({ status: "OK", version: "abc123", database })
+  })
+})

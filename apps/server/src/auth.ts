@@ -1,32 +1,32 @@
-import { signInCodeLifetimeMinutes } from "@bardery/schemas";
-import { betterAuth } from "better-auth";
-import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { APIError, createAuthMiddleware } from "better-auth/api";
-import { emailOTP } from "better-auth/plugins";
+import { signInCodeLifetimeMinutes } from "@bardery/schemas"
+import { betterAuth } from "better-auth"
+import { drizzleAdapter } from "better-auth/adapters/drizzle"
+import { APIError, createAuthMiddleware } from "better-auth/api"
+import { emailOTP } from "better-auth/plugins"
 
-import type { Config } from "./config.ts";
-import type { Database } from "#/db/client.ts";
-import * as schema from "#/db/schema.ts";
-import type { SignInService } from "#/services/sign-in.ts";
+import type { Config } from "./config.ts"
+import type { Database } from "#/db/client.ts"
+import * as schema from "#/db/schema.ts"
+import type { SignInService } from "#/services/sign-in.ts"
 
 // Signs cookies only on a developer's machine: a deployed server refuses to start without its own.
-const developmentSecret = "bardery-development-secret-not-for-deployment";
+const developmentSecret = "bardery-development-secret-not-for-deployment"
 
 /** Better Auth with email sign-in codes: the session cookie, and the `/api/auth/*` endpoints. */
 export function createAuth(deps: { config: Config; db: Database; signIn: SignInService }) {
-  const { config, signIn } = deps;
+  const { config, signIn } = deps
   if (config.NODE_ENV === "production" && config.AUTH_SECRET === undefined) {
-    throw new Error("AUTH_SECRET is not set; a deployed server must sign cookies with its own.");
+    throw new Error("AUTH_SECRET is not set; a deployed server must sign cookies with its own.")
   }
   if (config.NODE_ENV === "production" && !config.API_URL.startsWith("https://")) {
-    throw new Error("API_URL is not https; a deployed server's session cookie must be Secure.");
+    throw new Error("API_URL is not https; a deployed server's session cookie must be Secure.")
   }
   // Without it, the cookie falls back to the api's host and the generic name `bardery`, which
   // another environment's cookie on a parent domain could collide with.
   if (config.NODE_ENV === "production" && config.COOKIE_DOMAIN === undefined) {
     throw new Error(
       "COOKIE_DOMAIN is not set; a deployed server's session cookie must be scoped to its environment's domain.",
-    );
+    )
   }
 
   return betterAuth({
@@ -49,7 +49,7 @@ export function createAuth(deps: { config: Config; db: Database; signIn: SignInS
       // Account. Better Auth logs a failed send; the person asks for a new code.
       backgroundTasks: {
         handler: (task) => {
-          task.catch((error: unknown) => console.error("background task failed:", error));
+          task.catch((error: unknown) => console.error("background task failed:", error))
         },
       },
     },
@@ -61,18 +61,18 @@ export function createAuth(deps: { config: Config; db: Database; signIn: SignInS
         storeOTP: "hashed",
         async sendVerificationOTP({ email, otp, type }) {
           // Only the sign-in endpoints are used; the others need no email.
-          if (type === "sign-in") await signIn.sendCode(email, otp);
+          if (type === "sign-in") await signIn.sendCode(email, otp)
         },
       }),
     ],
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
-        if (ctx.path !== "/email-otp/send-verification-otp") return;
-        const email: unknown = ctx.body?.email;
+        if (ctx.path !== "/email-otp/send-verification-otp") return
+        const email: unknown = ctx.body?.email
         if (typeof email === "string" && !(await signIn.mayRequestCode(email))) {
           throw new APIError("TOO_MANY_REQUESTS", {
             message: "Too many codes for this email. Try again in an hour.",
-          });
+          })
         }
       }),
     },
@@ -83,13 +83,13 @@ export function createAuth(deps: { config: Config; db: Database; signIn: SignInS
           // sent before the allowlist changed.
           async before(user) {
             if (!signIn.mayCreateAccount(user.email)) {
-              throw new APIError("FORBIDDEN", { message: "This email can't create an Account." });
+              throw new APIError("FORBIDDEN", { message: "This email can't create an Account." })
             }
           },
         },
       },
     },
-  });
+  })
 }
 
-export type Auth = ReturnType<typeof createAuth>;
+export type Auth = ReturnType<typeof createAuth>

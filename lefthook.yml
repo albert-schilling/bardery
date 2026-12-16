@@ -11,3 +11,7 @@ pre-commit:
     - name: stylelint
       glob: "*.{css,scss}"
       run: pnpm exec stylelint {staged_files}
+    - name: route tree
+      # Regenerates the web app's route tree when a route changes, and commits it along.
+      glob: "apps/web/src/routes/**"
+      run: pnpm --filter @bardery/web exec tsr generate && git add apps/web/src/routeTree.gen.ts

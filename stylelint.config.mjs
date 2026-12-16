@@ -8,4 +8,4 @@ export default {
       { message: "Expected a BEM class name such as block__element--modifier" },
     ],
   },
-};
+}

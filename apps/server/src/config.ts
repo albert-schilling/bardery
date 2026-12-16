@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod"
 
 // A comma-separated list, trimmed, without empty entries.
 const list = (fallback: string) =>
@@ -10,7 +10,7 @@ const list = (fallback: string) =>
         .split(",")
         .map((entry) => entry.trim())
         .filter(Boolean),
-    );
+    )
 
 const configSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
@@ -46,19 +46,19 @@ const configSchema = z.object({
   COOKIE_DOMAIN: z.string().min(1).optional(),
   // Who may create an Account, as emails, comma-separated, until invite codes replace this list.
   SIGN_UP_ALLOWLIST: list("").transform((emails) => emails.map((email) => email.toLowerCase())),
-});
+})
 
-export type Config = z.infer<typeof configSchema>;
+export type Config = z.infer<typeof configSchema>
 
 export class ConfigError extends Error {
-  override name = "ConfigError";
+  override name = "ConfigError"
 }
 
 /** Reads the configuration from environment variables; throws a `ConfigError` naming each invalid one. */
 export function loadConfig(env: Record<string, string | undefined>): Config {
-  const result = configSchema.safeParse(env);
+  const result = configSchema.safeParse(env)
   if (!result.success) {
-    throw new ConfigError(`Invalid configuration:\n${z.prettifyError(result.error)}`);
+    throw new ConfigError(`Invalid configuration:\n${z.prettifyError(result.error)}`)
   }
-  return result.data;
+  return result.data
 }

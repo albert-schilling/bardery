@@ -1,5 +1,5 @@
-import { defaultServerConditions } from "vite";
-import { defineProject } from "vitest/config";
+import { defaultServerConditions } from "vite"
+import { defineProject } from "vitest/config"
 
 export default defineProject({
   // Runs the libs' source (their `@bardery/source` export), with Vite's default conditions. Tests in
@@ -11,4 +11,4 @@ export default defineProject({
     // Starts one Postgres for the whole run, which the integration tests share.
     globalSetup: ["src/db/test-database.global.ts"],
   },
-});
+})
