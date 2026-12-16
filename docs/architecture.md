@@ -52,7 +52,7 @@ flowchart TB
 | Communication Services Email       | Sends the sign-in codes. Locally, Mailpit catches them instead (`docker-compose.yml`).                                                                                                            |
 | Log Analytics                      | Logs of the Container Apps and of email delivery.                                                                                                                                                 |
 | DNS zone `bardery.app`             | Managed in `infra/envs/shared`, with the records for both apps.                                                                                                                                   |
-| GitHub Actions, Container Registry | CI builds both images, pushes them to GHCR, applies Terraform and deploys ([`ci.yml`](../.github/workflows/ci.yml)).                                                                              |
+| GitHub Actions, Container Registry | CI builds both images, pushes them to GHCR, applies Terraform and deploys ([`deploy.yml`](../.github/workflows/deploy.yml), called by `ci.yml`).                                                  |
 
 ## Data flows
 
