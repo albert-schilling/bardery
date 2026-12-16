@@ -1,8 +1,8 @@
 {
   "skills": {
     "canon": {
-      "commit": "6e6a9ddbfa2748d261ee95df53f3f78dccaf090f",
-      "computedHash": "e941f30ea229876940bcfdda2d53924dd131082c2c35545c04744500a8ee5abd",
+      "commit": "caafe551ea107f13c6213c78ec88f1318c4329ce",
+      "computedHash": "abab7f99c4b4e92f6b0e4f7c7ea0ceca2fed4b175afb586bb4cd4c130ce46bc6",
       "skillPath": "skills/canon/SKILL.md",
       "source": "albert-schilling/skills",
       "sourceType": "github"

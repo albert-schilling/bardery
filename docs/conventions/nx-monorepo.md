@@ -3,9 +3,9 @@
 ## Rules
 
 - Apps live in `apps/`, libs in `libs/`, repo scripts in `tools/`. Apps import from libs only. Libs never import from apps.
-- Every TS project gets a `type:` tag (`app`, `lib` or `tool`) and a `scope:` tag (`shared` or one per client, for example `web`, `mobile`). Clients may use `shared`, never each other. `bardery/module-boundaries` in `.oxlintrc.json` enforces it, a local oxlint rule in `tools/lint-rules` that does what the Nx module boundaries rule does. Type-only imports of an app are allowed, for the server's tRPC router.
+- Every TS project gets a `type:` tag (`app`, `lib`, `tool` or `e2e`) and a `scope:` tag (`shared` or one per client, for example `web`, `mobile`). Clients may use `shared`, never each other. `bardery/module-boundaries` in `.oxlintrc.json` enforces it, a local oxlint rule in `tools/lint-rules` that does what the Nx module boundaries rule does. Type-only imports of an app are allowed, for the server's tRPC router.
 - Nx settings (name, tags, extra targets) go in each project's `project.json`, never in the `nx` field of `package.json`. Source lives in the project's `src/`.
-- No Nx Cloud. CI keeps the Nx cache with GitHub's cache (`NX_CACHE_DIRECTORY: .nx/cache`).
+- No Nx Cloud: `neverConnectToCloud: true` in `nx.json`. CI keeps the Nx cache with GitHub's cache (`NX_CACHE_DIRECTORY: .nx/cache`).
 - `pnpm validate` is the command that runs locally what CI runs. Repo-wide checks (format, root lint) are `pnpm validate:repo`. `validate` runs them, then lint, typecheck, test, build, `test-image` and `check-migrations` of the affected projects. Lint warnings already fail everywhere through `denyWarnings` in `.oxlintrc.json`, so there is no `ci` configuration.
 
 ## CI

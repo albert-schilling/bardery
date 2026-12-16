@@ -8,6 +8,7 @@
 - **Time.** A `date` column ends in `_on`, a `timestamptz` column in `_at`.
 - **Booleans** read as statements without an `is_` prefix (`consent_required`).
 - **Fixed value sets** are `text` with a `CHECK` constraint holding the enum values (see [`api.md`](api.md)). Not Postgres enum types: their values can't be removed, and they add mapping friction. A lookup table only when values carry their own data, change without a deploy, or other tables need foreign keys to them.
+- **Library tables** a library creates and owns keep the library's names and ID types: Better Auth's `user`, `session`, `account`, `verification` and `rate_limit`, with text IDs. Only the library and the repositories touch them.
 - **Constraints** (keys, foreign keys, unique, check) come with the table. Indexes come with the queries that need them.
 - Tests run against a real Postgres in Docker (Testcontainers), not a mock.
 
