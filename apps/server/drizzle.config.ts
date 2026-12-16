@@ -1,6 +1,6 @@
-import { defineConfig } from "drizzle-kit";
+import { defineConfig } from "drizzle-kit"
 
-import { loadConfig } from "#/config.ts";
+import { loadConfig } from "#/config.ts"
 
 export default defineConfig({
   dialect: "postgresql",
@@ -8,4 +8,4 @@ export default defineConfig({
   out: "./src/db/migrations",
   // The server's own setting, so drizzle-kit's commands use the local database by default too.
   dbCredentials: { url: loadConfig(process.env).DATABASE_URL },
-});
+})

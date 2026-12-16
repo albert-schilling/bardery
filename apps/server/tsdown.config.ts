@@ -1,4 +1,4 @@
-import { defineConfig, type UserConfig } from "tsdown";
+import { defineConfig, type UserConfig } from "tsdown"
 
 // One self-contained file per entry: the image ships these files and no node_modules.
 const bundle = {
@@ -14,7 +14,7 @@ const bundle = {
   inputOptions: { resolve: { conditionNames: ["@bardery/source", "node", "default"] } },
   // Inlines dynamic imports too (@azure/identity has one) instead of writing them as chunk files.
   outputOptions: { codeSplitting: false },
-} satisfies UserConfig;
+} satisfies UserConfig
 
 export default defineConfig([
   { entry: ["src/main.ts"], ...bundle },
@@ -36,4 +36,4 @@ export default defineConfig([
     dts: { dtsOnly: true },
     clean: false,
   },
-]);
+])

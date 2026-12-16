@@ -1,19 +1,19 @@
-import { createTransport } from "nodemailer";
+import { createTransport } from "nodemailer"
 
-import type { EmailSender } from "./email-sender.ts";
+import type { EmailSender } from "./email-sender.ts"
 
 export interface SmtpEmailSenderOptions {
   /** For example `smtp://localhost:1025`, where Mailpit listens. */
-  url: string;
-  from: string;
+  url: string
+  from: string
 }
 
 /** Sends through an SMTP server; locally that is Mailpit, which keeps the mail instead of delivering it. */
 export function createSmtpEmailSender({ url, from }: SmtpEmailSenderOptions): EmailSender {
-  const transport = createTransport(url);
+  const transport = createTransport(url)
   return {
     async send({ to, subject, text }) {
-      await transport.sendMail({ from, to, subject, text });
+      await transport.sendMail({ from, to, subject, text })
     },
-  };
+  }
 }

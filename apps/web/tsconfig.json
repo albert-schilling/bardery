@@ -1,13 +1,11 @@
 {
   "extends": "../../tsconfig.base.json",
-  "include": ["**/*", ".react-router/types/**/*"],
-  "exclude": ["build"],
+  "include": ["**/*"],
+  "exclude": ["dist"],
   "compilerOptions": {
     // Only APIs that Vite's default browser target (Baseline widely available) supports without polyfills.
     "lib": ["DOM", "DOM.Iterable", "ES2024"],
     "types": ["vite/client"],
-    "jsx": "react-jsx",
-    // Lets route modules import their generated types from `./+types/<route>`.
-    "rootDirs": [".", "./.react-router/types"]
+    "jsx": "react-jsx"
   }
 }

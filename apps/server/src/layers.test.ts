@@ -1,23 +1,23 @@
-import { execFile } from "node:child_process";
-import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
+import { execFile } from "node:child_process"
+import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { fileURLToPath } from "node:url"
+import { promisify } from "node:util"
 
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
-const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
-const oxlint = join(repoRoot, "node_modules/.bin/oxlint");
+const repoRoot = fileURLToPath(new URL("../../..", import.meta.url))
+const oxlint = join(repoRoot, "node_modules/.bin/oxlint")
 
 // Lints a probe file in a copy of the repo layout, so a concurrent `lint` run never sees it.
-let workspace: string;
+let workspace: string
 
 beforeAll(async () => {
   // The real path: on macOS the temp folder sits behind the `/var` symlink, and oxlint then
   // doesn't take the copied config as the root one.
-  workspace = await realpath(await mkdtemp(join(tmpdir(), "layers-")));
-  const config = await readFile(join(repoRoot, ".oxlintrc.json"), "utf8");
+  workspace = await realpath(await mkdtemp(join(tmpdir(), "layers-")))
+  const config = await readFile(join(repoRoot, ".oxlintrc.json"), "utf8")
   // Type-aware rules need oxlint-tsgolint next to the config; the layer rules don't. The JS plugin's
   // path is relative to the config, so the copy points at the repo's.
   await writeFile(
@@ -25,35 +25,35 @@ beforeAll(async () => {
     config
       .replace('"typeAware": true', '"typeAware": false')
       .replace('"./tools/lint-rules/', `"${join(repoRoot, "tools/lint-rules")}/`),
-  );
-});
+  )
+})
 
 afterAll(async () => {
-  await rm(workspace, { recursive: true, force: true });
-});
+  await rm(workspace, { recursive: true, force: true })
+})
 
 async function lintSource(dir: string, source: string): Promise<string> {
-  await mkdir(join(workspace, dir), { recursive: true });
-  const file = join(workspace, dir, "probe.ts");
-  await writeFile(file, source);
+  await mkdir(join(workspace, dir), { recursive: true })
+  const file = join(workspace, dir, "probe.ts")
+  await writeFile(file, source)
   try {
-    await promisify(execFile)(oxlint, [file], { cwd: workspace });
-    return "ok";
+    await promisify(execFile)(oxlint, [file], { cwd: workspace })
+    return "ok"
   } catch (error) {
-    return String((error as { stdout: string }).stdout);
+    return String((error as { stdout: string }).stdout)
   }
 }
 
 async function lintImport(from: string, specifier: string): Promise<string> {
-  const dir = join(workspace, "apps/server/src", from);
-  await mkdir(dir, { recursive: true });
-  const file = join(dir, `probe-${specifier.replaceAll("/", "-")}.ts`);
-  await writeFile(file, `export * from "${specifier}";\n`);
+  const dir = join(workspace, "apps/server/src", from)
+  await mkdir(dir, { recursive: true })
+  const file = join(dir, `probe-${specifier.replaceAll("/", "-")}.ts`)
+  await writeFile(file, `export * from "${specifier}";\n`)
   try {
-    await promisify(execFile)(oxlint, [file], { cwd: workspace });
-    return "ok";
+    await promisify(execFile)(oxlint, [file], { cwd: workspace })
+    return "ok"
   } catch (error) {
-    return String((error as { stdout: string }).stdout);
+    return String((error as { stdout: string }).stdout)
   }
 }
 
@@ -67,8 +67,8 @@ describe("the server's layer rules", () => {
     ["jobs", "#/services/illustrate.ts"],
     ["domain", "#/domain/age-band.ts"],
   ])("lets %s/ import %s", async (from, specifier) => {
-    expect(await lintImport(from, specifier)).toBe("ok");
-  });
+    expect(await lintImport(from, specifier)).toBe("ok")
+  })
 
   it.each([
     ["domain", "#/repositories/part.ts"],
@@ -86,32 +86,32 @@ describe("the server's layer rules", () => {
     ["jobs", "#/providers/illustrator.ts"],
     ["jobs", "#/domain/storyline.ts"],
   ])("stops %s/ importing %s", async (from, specifier) => {
-    expect(await lintImport(from, specifier)).toContain("no-restricted-imports");
-  });
-});
+    expect(await lintImport(from, specifier)).toContain("no-restricted-imports")
+  })
+})
 
 describe("the server's package rules", () => {
   it("lets the server import @bardery/schemas", async () => {
-    expect(await lintImport("routers", "@bardery/schemas")).toBe("ok");
-  });
+    expect(await lintImport("routers", "@bardery/schemas")).toBe("ok")
+  })
 
   it.each(["services", "routers", ""])("lets %j import utils and i18n", async (from) => {
-    expect(await lintImport(from, "@bardery/utils")).toBe("ok");
-    expect(await lintImport(from, "@bardery/i18n")).toBe("ok");
-  });
+    expect(await lintImport(from, "@bardery/utils")).toBe("ok")
+    expect(await lintImport(from, "@bardery/i18n")).toBe("ok")
+  })
 
   it.each(["services", "routers", ""])("stops %j importing other packages", async (from) => {
     for (const specifier of ["@bardery/client", "@bardery/web"]) {
-      expect(await lintImport(from, specifier)).toContain("no-restricted-imports");
+      expect(await lintImport(from, specifier)).toContain("no-restricted-imports")
     }
-  });
-});
+  })
+})
 
 // The package rules live here too: this is the one place that lints probe files. The web app's
 // boundary to the server is the module-boundaries rule, tested in tools/lint-rules.
 describe("the schemas package's dependencies", () => {
   it("stops @bardery/schemas importing the server's other packages", async () => {
-    const source = 'export * from "@bardery/client";\n';
-    expect(await lintSource("libs/shared/schemas/src", source)).toContain("no-restricted-imports");
-  });
-});
+    const source = 'export * from "@bardery/client";\n'
+    expect(await lintSource("libs/shared/schemas/src", source)).toContain("no-restricted-imports")
+  })
+})

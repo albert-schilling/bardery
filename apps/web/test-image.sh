@@ -23,9 +23,9 @@ expect() {
   fi
 }
 
-expect / 200 __reactRouterContext
-expect /stories/a-deep-link 200 __reactRouterContext
+expect / 200 '<div id="root">'
+expect /stories/a-deep-link 200 '<div id="root">'
 expect /assets/missing.js 404 '404 Not Found'
-expect "/assets/$(basename "$(ls "$(dirname "$0")"/build/client/assets/*.js | head -1)")" 200 ''
+expect "/assets/$(basename "$(ls "$(dirname "$0")"/dist/assets/*.js | head -1)")" 200 ''
 
 exit "$failures"
