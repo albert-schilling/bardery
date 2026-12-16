@@ -15,13 +15,15 @@ Rules only this repo has, and where it deviates from the other convention files.
 
 - **The server is organized by layer, not by feature:** routers → services → repositories, providers and domain; jobs → services; repositories → db. Decided in [`docs/grilling/2026-09-24-technical-session.md`](../grilling/2026-09-24-technical-session.md), Backend section, and enforced in `.oxlintrc.json`. Pure domain rules live in `domain/`.
 - **The web app imports the server's router type.** tRPC clients infer their types from the server's router ([ADR 0003](../adr/0003-trpc-instead-of-rest.md)), so `apps/web` may `import type` from `@bardery/server`, never runtime code. The server builds those types (`typecheck` depends on `^build`).
-- **Better Auth's tables** (`user`, `session`, `account`, `verification`, `rate_limit`) keep the names and text IDs Better Auth gives them. Only Better Auth and the repositories touch them. Every application table follows [`postgres.md`](postgres.md).
 
 ## Not migrated yet
 
 The conventions say where these are going. Until the change lands, follow the code as it is:
 
 - Type checks run plain `tsc` per project, not `tsc --build` over project references: `nx sync` can't keep the references up to date with TypeScript 7 (see [`typescript.md`](typescript.md), Findings). #112 checks again with TypeScript 7.1.
+- The web app calls the api by the absolute `VITE_API_URL`, with CORS on the server, not by relative URLs through a proxy (see [`web.md`](web.md), [ADR 0007](../adr/0007-same-origin-api-calls-from-the-web-app.md)).
+- Web component tests run in jsdom with Testing Library, not in Vitest Browser Mode (see [`web.md`](web.md), [ADR 0008](../adr/0008-vitest-browser-mode-for-web-component-tests.md)).
+- Web tests inject a fake `fetch` into the module under test instead of answering through MSW (see [`web.md`](web.md)).
 
 ## Pull requests
 

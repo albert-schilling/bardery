@@ -8,7 +8,8 @@
 - A change that adds, removes or rewires a module, an external system or a data flow updates `docs/architecture.md` and its diagram in the same change.
 - Decision records (ADRs, grilling records, PRDs, issues) name tools, not versions. `package.json` and the lockfile pin versions. State a minimum only when a decision depends on it.
 - Comments give the reason in words. They cite no grilling question numbers (Q38) or chat sessions, since a reader without the session can't use them. If a comment needs a source, name the document.
-- Config files stay close to tool defaults. Each deviation gets a one-line comment saying why.
+- Config files stay close to tool defaults and hold only what differs from them. Each deviation gets a one-line comment saying why. Generators often write defaults out: remove them.
+- A new or changed convention gets an item in `canonize.md` at the repo root, in the same change. The file is checked in, so candidates survive between sessions until `/canonize` files them.
 
 ## Code
 

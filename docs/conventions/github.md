@@ -6,11 +6,12 @@ CI workflows and Dependabot.
 
 - Runs on every pull request and every push to main. A new push to a PR cancels its older run; runs on main always finish, so each can deploy (`concurrency` in `ci.yml`).
 - `permissions` are set per workflow, read-only by default.
-- Each job has a `timeout-minutes`.
+- Each job has a `timeout-minutes` of a few times its longest recent run, with a comment giving the run time and what can make it slower.
 - Actions are pinned to commit SHAs with a `# vX.Y.Z` comment.
 - Jobs share one composite setup action in `.github/actions/setup`.
 - The `checks` job runs `pnpm validate`.
 - End-to-end tests run in their own job, installing browsers only when a web project is affected. On failure, the report is uploaded as an artifact.
+- Deploys never overlap (a `concurrency` group without cancelling), and a deploy whose commit is no longer the head of main skips itself, so an environment never goes back to older code.
 - Values that differ per environment, such as the api's URL, live in the GitHub environment's variables (`vars.*`), not in the workflow.
 
 ## Dependabot
