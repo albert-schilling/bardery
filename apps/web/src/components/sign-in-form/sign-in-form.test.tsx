@@ -2,10 +2,10 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { Auth } from "~/lib/auth";
-import { fakeAuth, withMockApi } from "~/lib/test-api";
+import type { Auth } from "#/lib/auth.tsx";
+import { fakeAuth, withMockApi } from "#/lib/test-api.tsx";
 
-import { SignInForm } from "./sign-in-form";
+import { SignInForm } from "./sign-in-form.tsx";
 
 function renderForm(auth: Auth) {
   const Stub = createRoutesStub([

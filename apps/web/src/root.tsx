@@ -2,10 +2,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { type ReactNode, useState } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 
-import { AuthProvider, createAuth } from "~/lib/auth";
-import { createApiClient, TRPCProvider } from "~/lib/trpc";
+import { AuthProvider, createAuth } from "#/lib/auth.tsx";
+import { createApiClient, TRPCProvider } from "#/lib/trpc.ts";
 
-import "./styles/global.scss";
+import "#/styles/global.scss";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (

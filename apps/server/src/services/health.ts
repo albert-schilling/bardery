@@ -1,6 +1,6 @@
 import type { Health } from "@bardery/schemas";
 
-import type { HealthRepository } from "~/repositories/health";
+import type { HealthRepository } from "#/repositories/health.ts";
 
 export interface HealthService {
   check(): Promise<Health>;

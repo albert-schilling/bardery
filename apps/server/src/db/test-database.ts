@@ -5,7 +5,7 @@ import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Client } from "pg";
 import { inject } from "vitest";
 
-import { connectDatabase } from "~/db/client";
+import { connectDatabase } from "./client.ts";
 
 export interface TestDatabase {
   url: string;

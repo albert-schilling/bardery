@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { healthSchema } from "./health";
+import { healthSchema } from "./health.ts";
 
 describe("healthSchema", () => {
   it("accepts an OK status with a version and the database's state", () => {

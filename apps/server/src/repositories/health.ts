@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 
-import type { Database } from "~/db/client";
+import type { Database } from "#/db/client.ts";
 
 export interface HealthRepository {
   /** Whether the database answers a query. */

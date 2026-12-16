@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { bem } from "./bem";
+import { bem } from "./bem.ts";
 
 describe("bem", () => {
   it("returns the block or element alone when there are no modifiers", () => {

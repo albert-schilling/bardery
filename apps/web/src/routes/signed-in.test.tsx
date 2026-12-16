@@ -2,9 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
 
-import { UnauthorizedError, withMockApi } from "~/lib/test-api";
+import { UnauthorizedError, withMockApi } from "#/lib/test-api.tsx";
 
-import SignedIn from "./signed-in";
+import SignedIn from "./signed-in.tsx";
 
 function renderGuarded(me: () => unknown) {
   const Stub = createRoutesStub([

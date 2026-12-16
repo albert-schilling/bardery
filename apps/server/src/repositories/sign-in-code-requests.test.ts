@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, expect, it } from "vitest";
 
-import { connectDatabase, type DatabaseConnection } from "~/db/client";
-import { createTestDatabase, migrateTestDatabase, type TestDatabase } from "~/db/test-database";
-import { createSignInCodeRequestRepository } from "~/repositories/sign-in-code-requests";
+import { connectDatabase, type DatabaseConnection } from "#/db/client.ts";
+import { createTestDatabase, migrateTestDatabase, type TestDatabase } from "#/db/test-database.ts";
+import { createSignInCodeRequestRepository } from "./sign-in-code-requests.ts";
 
 let testDatabase: TestDatabase;
 let database: DatabaseConnection;

@@ -2,6 +2,9 @@
   "name": "@bardery/lint-rules",
   "private": true,
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "scripts": {
     "typecheck": "tsc",
     "test": "vitest run",

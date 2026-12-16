@@ -8,9 +8,6 @@
     "types": ["vite/client"],
     "jsx": "react-jsx",
     // Lets route modules import their generated types from `./+types/<route>`.
-    "rootDirs": [".", "./.react-router/types"],
-    "paths": {
-      "~/*": ["./src/*"]
-    }
+    "rootDirs": [".", "./.react-router/types"]
   }
 }

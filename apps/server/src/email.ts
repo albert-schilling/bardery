@@ -1,10 +1,10 @@
 import { EmailClient } from "@azure/communication-email";
 import { ManagedIdentityCredential } from "@azure/identity";
 
-import type { Config } from "~/config";
-import { createAzureEmailSender } from "~/providers/azure-email-sender";
-import type { EmailSender } from "~/providers/email-sender";
-import { createSmtpEmailSender } from "~/providers/smtp-email-sender";
+import type { Config } from "./config.ts";
+import { createAzureEmailSender } from "#/providers/azure-email-sender.ts";
+import type { EmailSender } from "#/providers/email-sender.ts";
+import { createSmtpEmailSender } from "#/providers/smtp-email-sender.ts";
 
 /**
  * Azure Communication Services when the config names an endpoint, otherwise the SMTP server (Mailpit).

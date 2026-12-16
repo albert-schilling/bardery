@@ -2,8 +2,13 @@
   "name": "@bardery/schemas",
   "private": true,
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "@bardery/source": "./src/index.ts"
+    }
   },
   "scripts": {
     "typecheck": "tsc",

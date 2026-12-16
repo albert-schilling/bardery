@@ -22,7 +22,6 @@ Rules only this repo has, and where it deviates from the other convention files.
 The conventions say where these are going. Until the change lands, follow the code as it is:
 
 - Type checks run plain `tsc` per project, not `tsc --build` over project references: `nx sync` can't keep the references up to date with TypeScript 7 (see [`typescript.md`](typescript.md), Findings). #112 checks again with TypeScript 7.1.
-- Imports use the `~/` alias (set in `tsconfig.json` and the Vite config), without file extensions.
 - The web app runs on React Router.
 - `docs/data-model.md` and `docs/architecture.md` don't exist yet.
 

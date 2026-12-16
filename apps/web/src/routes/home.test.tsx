@@ -2,9 +2,9 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
-import { fakeAuth, withMockApi } from "~/lib/test-api";
+import { fakeAuth, withMockApi } from "#/lib/test-api.tsx";
 
-import Home from "./home";
+import Home from "./home.tsx";
 
 const me = () => ({ id: "a1", email: "parent@example.com" });
 

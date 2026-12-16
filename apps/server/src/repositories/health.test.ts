@@ -1,8 +1,8 @@
 import { expect, inject, it } from "vitest";
 
-import { connectDatabase } from "~/db/client";
-import { startTestProxy } from "~/db/test-proxy";
-import { createHealthRepository } from "~/repositories/health";
+import { connectDatabase } from "#/db/client.ts";
+import { startTestProxy } from "#/db/test-proxy.ts";
+import { createHealthRepository } from "./health.ts";
 
 // The proxy breaks the connection to the test run's shared Postgres without stopping it.
 

@@ -4,8 +4,8 @@ import { sql } from "drizzle-orm";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { expect, it } from "vitest";
 
-import { connectDatabase } from "~/db/client";
-import { createTestDatabase } from "~/db/test-database";
+import { connectDatabase } from "./client.ts";
+import { createTestDatabase } from "./test-database.ts";
 
 it("the migrations enable pgvector", async () => {
   const testDatabase = await createTestDatabase();

@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 
-import type { Database } from "~/db/client";
-import { signInCodeRequests } from "~/db/schema";
+import type { Database } from "#/db/client.ts";
+import { signInCodeRequests } from "#/db/schema.ts";
 
 export interface SignInCodeRequestRepository {
   /**

@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { type SubmitEvent, useState } from "react";
 import { useNavigate } from "react-router";
 
-import { useAuth } from "~/lib/auth";
+import { useAuth } from "#/lib/auth.tsx";
 
 import "./sign-in-form.scss";
 

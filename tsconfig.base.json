@@ -36,6 +36,10 @@
     "moduleResolution": "bundler",
     // Type checks only; the bundlers transpile.
     "noEmit": true,
+    // Imports name their file, `.ts` included (docs/conventions/typescript.md, Imports).
+    "allowImportingTsExtensions": true,
+    // Libs export their source under this condition; every bundler that runs lib code lists it too.
+    "customConditions": ["@bardery/source"],
 
     // Skip checking all declaration files (including project-owned `.d.ts`) to reduce compile time.
     "skipLibCheck": true

@@ -4,10 +4,10 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { emailOTP } from "better-auth/plugins";
 
-import type { Config } from "~/config";
-import type { Database } from "~/db/client";
-import * as schema from "~/db/schema";
-import type { SignInService } from "~/services/sign-in";
+import type { Config } from "./config.ts";
+import type { Database } from "#/db/client.ts";
+import * as schema from "#/db/schema.ts";
+import type { SignInService } from "#/services/sign-in.ts";
 
 // Signs cookies only on a developer's machine: a deployed server refuses to start without its own.
 const developmentSecret = "bardery-development-secret-not-for-deployment";

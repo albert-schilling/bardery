@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { Greeting } from "~/components/greeting/greeting";
-import { ServerHealth } from "~/components/server-health/server-health";
-import { SignOut } from "~/components/sign-out/sign-out";
-import { useTRPC } from "~/lib/trpc";
+import { Greeting } from "#/components/greeting/greeting.tsx";
+import { ServerHealth } from "#/components/server-health/server-health.tsx";
+import { SignOut } from "#/components/sign-out/sign-out.tsx";
+import { useTRPC } from "#/lib/trpc.ts";
 
 export function meta() {
   return [{ title: "Bardery" }];

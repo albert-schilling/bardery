@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { accountSchema } from "./account";
+import { accountSchema } from "./account.ts";
 
 describe("accountSchema", () => {
   it("accepts an ID and an email", () => {

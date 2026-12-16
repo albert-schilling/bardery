@@ -1,6 +1,6 @@
 import type { EmailClient } from "@azure/communication-email";
 
-import type { EmailSender } from "~/providers/email-sender";
+import type { EmailSender } from "./email-sender.ts";
 
 export interface AzureEmailSenderOptions {
   client: Pick<EmailClient, "beginSend">;

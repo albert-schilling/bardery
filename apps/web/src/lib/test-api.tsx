@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 
 import type { AppRouter } from "@bardery/server/router";
 
-import { type Auth, AuthProvider } from "~/lib/auth";
-import { TRPCProvider } from "~/lib/trpc";
+import { type Auth, AuthProvider } from "./auth.tsx";
+import { TRPCProvider } from "./trpc.ts";
 
 /** An Auth whose calls all succeed; a test replaces the ones it checks. */
 export function fakeAuth(overrides: Partial<Auth> = {}): Auth {

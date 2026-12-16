@@ -3,7 +3,7 @@ import type { AddressInfo } from "node:net";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import { createSmtpEmailSender } from "~/providers/smtp-email-sender";
+import { createSmtpEmailSender } from "./smtp-email-sender.ts";
 
 let server: Server | undefined;
 afterEach(() => new Promise((resolve) => (server ? server.close(resolve) : resolve(undefined))));

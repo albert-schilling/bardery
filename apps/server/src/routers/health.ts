@@ -1,6 +1,6 @@
 import { healthSchema } from "@bardery/schemas";
 
-import { publicProcedure } from "~/routers/trpc";
+import { publicProcedure } from "./trpc.ts";
 
 export const health = publicProcedure
   .output(healthSchema)

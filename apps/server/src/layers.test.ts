@@ -59,32 +59,32 @@ async function lintImport(from: string, specifier: string): Promise<string> {
 
 describe("the server's layer rules", () => {
   it.each([
-    ["routers", "~/services/story"],
-    ["services", "~/repositories/part"],
-    ["services", "~/providers/text-generator"],
-    ["services", "~/domain/storyline"],
-    ["repositories", "~/db/schema"],
-    ["jobs", "~/services/illustrate"],
-    ["domain", "~/domain/age-band"],
+    ["routers", "#/services/story.ts"],
+    ["services", "#/repositories/part.ts"],
+    ["services", "#/providers/text-generator.ts"],
+    ["services", "#/domain/storyline.ts"],
+    ["repositories", "#/db/schema.ts"],
+    ["jobs", "#/services/illustrate.ts"],
+    ["domain", "#/domain/age-band.ts"],
   ])("lets %s/ import %s", async (from, specifier) => {
     expect(await lintImport(from, specifier)).toBe("ok");
   });
 
   it.each([
-    ["domain", "~/repositories/part"],
-    ["domain", "~/config"],
-    ["routers", "~/repositories/part"],
-    ["routers", "~/domain/storyline"],
-    ["services", "~/routers/story"],
-    ["services", "~/prompts/part"],
-    ["services", "~/db/schema"],
-    ["repositories", "~/services/story"],
-    ["repositories", "~/domain/storyline"],
-    ["providers", "~/prompts/part"],
-    ["prompts", "~/domain/age-band"],
-    ["db", "~/domain/age-band"],
-    ["jobs", "~/providers/illustrator"],
-    ["jobs", "~/domain/storyline"],
+    ["domain", "#/repositories/part.ts"],
+    ["domain", "#/config.ts"],
+    ["routers", "#/repositories/part.ts"],
+    ["routers", "#/domain/storyline.ts"],
+    ["services", "#/routers/story.ts"],
+    ["services", "#/prompts/part.ts"],
+    ["services", "#/db/schema.ts"],
+    ["repositories", "#/services/story.ts"],
+    ["repositories", "#/domain/storyline.ts"],
+    ["providers", "#/prompts/part.ts"],
+    ["prompts", "#/domain/age-band.ts"],
+    ["db", "#/domain/age-band.ts"],
+    ["jobs", "#/providers/illustrator.ts"],
+    ["jobs", "#/domain/storyline.ts"],
   ])("stops %s/ importing %s", async (from, specifier) => {
     expect(await lintImport(from, specifier)).toContain("no-restricted-imports");
   });

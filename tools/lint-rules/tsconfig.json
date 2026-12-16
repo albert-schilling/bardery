@@ -5,9 +5,8 @@
     "lib": ["ES2025"],
     "types": ["node"],
     // oxlint loads the plugin through Node's type stripping, without a bundler, so imports resolve as
-    // Node resolves them and name their `.ts` file.
+    // Node resolves them.
     "module": "nodenext",
-    "moduleResolution": "nodenext",
-    "allowImportingTsExtensions": true
+    "moduleResolution": "nodenext"
   }
 }

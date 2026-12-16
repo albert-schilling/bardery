@@ -2,6 +2,9 @@
   "name": "@bardery/harness",
   "private": true,
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "scripts": {
     "typecheck": "tsc",
     "test": "vitest run",

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { createApiClient } from "~/lib/trpc";
+import { createApiClient } from "./trpc.ts";
 
 /** The messages of an error and of its chain of causes: tRPC wraps the failed fetch. */
 function reasons(error: unknown): string {

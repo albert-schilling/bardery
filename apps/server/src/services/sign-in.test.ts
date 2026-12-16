@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import type { Email } from "~/providers/email-sender";
-import { createSignInService } from "~/services/sign-in";
+import type { Email } from "#/providers/email-sender.ts";
+import { createSignInService } from "./sign-in.ts";
 
 function service(options: { accounts?: string[]; requests?: number } = {}) {
   const sent: Email[] = [];

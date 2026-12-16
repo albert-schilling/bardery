@@ -1,8 +1,8 @@
 // The admin CLI: `pnpm admin <command>` locally, `node dist/admin.mjs <command>` in the api image
 // (on staging through `az containerapp exec`, so it never needs network access to the database).
-import { ConfigError, loadConfig } from "~/config";
-import { runAdmin, UsageError } from "~/admin/run";
-import { createEmailSender } from "~/email";
+import { ConfigError, loadConfig } from "./config.ts";
+import { runAdmin, UsageError } from "#/admin/run.ts";
+import { createEmailSender } from "./email.ts";
 
 try {
   const config = loadConfig(process.env);
