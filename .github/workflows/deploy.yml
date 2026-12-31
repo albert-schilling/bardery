@@ -114,7 +114,7 @@ jobs:
         if: steps.gate.outputs.current == 'true'
         working-directory: infra/envs/staging
 
-      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         if: steps.gate.outputs.current == 'true'
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
